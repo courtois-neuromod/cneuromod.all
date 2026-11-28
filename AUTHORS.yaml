@@ -160,7 +160,7 @@ authors:
   affiliations:
   - Department of Psychology, University of Montréal, Montréal, Canada
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
-  verified: false
+  verified: true
 - id: martinhebart
   first_name: Martin N.
   last_name: Hebart
@@ -240,7 +240,7 @@ authors:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   - Unité de Neuroimagerie Fonctionnelle (UNF), Centre de Recherche de l'Institut Universitaire de Gériatrie
     de Montréal (CRIUGM), Montréal, Canada
-  verified: false
+  verified: true
 - id: ana-fernanda-ponce
   first_name: Ana Fernanda
   last_name: Ponce
