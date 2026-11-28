@@ -38,7 +38,7 @@ authors:
   affiliations:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   - Faculty of Electrical Engineering and Computer Science, Technical University of Berlin, Berlin, Germany
-  verified: false
+  verified: true
 - id: arnaudbore
   first_name: Arnaud
   last_name: Bore
