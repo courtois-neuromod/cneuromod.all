@@ -109,6 +109,8 @@ authors:
   first_name: Emilie
   last_name: Dessureault
   gitid: emilie-dessureault
+  affiliations:
+  - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   verified: true
 - id: emdupre
   first_name: Elizabeth
@@ -312,7 +314,7 @@ authors:
   gitid: lwehbe
   affiliations:
   - Stanford University, Stanford, USA
-  verified: false
+  verified: true
 - id: eddy-fortier
   first_name: Eddy
   last_name: Fortier
