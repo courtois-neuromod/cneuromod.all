@@ -312,7 +312,7 @@ authors:
   gitid: lwehbe
   affiliations:
   - Stanford University, Stanford, USA
-  verified: false
+  verified: true
 - id: eddy-fortier
   first_name: Eddy
   last_name: Fortier
