@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
   workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: Accept a drop in judged runs or remote-held counts (runs `invoke refresh --allow-drop`)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -95,7 +100,11 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.CNEUROMOD_BOT_S3_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.CNEUROMOD_BOT_S3_SECRET_KEY }}
-        run: uv run invoke refresh --source "$GITHUB_WORKSPACE"
+          ALLOW_DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
+        # Push and schedule runs have no inputs, so the regression guard stays on;
+        # accept a reviewed, genuine drop once with
+        # `gh workflow run stats-main.yml -f allow_drop=true`.
+        run: uv run invoke refresh --source "$GITHUB_WORKSPACE" $ALLOW_DROP
 
       - name: Commit and push statistics outputs
         id: stats_commit
@@ -178,6 +187,8 @@ jobs:
           git config user.name "Lune Bellec"
           git config user.email "lune.bellec@gmail.com"
           git commit -m "Auto-update dataset_info.yaml statistics"
+          # main may have moved during this long run; replay on top of it
+          git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Job summary
