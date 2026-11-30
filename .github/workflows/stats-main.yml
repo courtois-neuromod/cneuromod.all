@@ -100,6 +100,10 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.CNEUROMOD_BOT_S3_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.CNEUROMOD_BOT_S3_SECRET_KEY }}
+          # Optional key with read access to the embargoed datasets (mario3,
+          # mariostars, ood). Empty until provisioned: they then read "embargoed".
+          CNEUROMOD_EMBARGO_S3_ACCESS_KEY: ${{ secrets.CNEUROMOD_EMBARGO_S3_ACCESS_KEY }}
+          CNEUROMOD_EMBARGO_S3_SECRET_KEY: ${{ secrets.CNEUROMOD_EMBARGO_S3_SECRET_KEY }}
           ALLOW_DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
         # Push and schedule runs have no inputs, so the regression guard stays on;
         # accept a reviewed, genuine drop once with
@@ -114,7 +118,7 @@ jobs:
         run: |
           git config user.name "CNeuromod Bot"
           git config user.email "courtois.neuromod@gmail.com"
-          git add output_data/
+          git add output_data/ source_data/MANIFEST.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
