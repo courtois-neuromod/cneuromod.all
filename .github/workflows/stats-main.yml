@@ -118,6 +118,10 @@ jobs:
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
+            # Record the cneuromod.all commit these outputs were built from
+            # (read by cneuromod.paper's pin check). Staged only alongside
+            # changed outputs: its timestamps change on every run.
+            git add source_data/MANIFEST.json
             git commit -m "Auto-update statistics outputs"
             git remote set-url --push origin git@github.com:courtois-neuromod/cneuromod.all.statistics.git
             # Push with the write deploy key only; the ssh-agent holds a
