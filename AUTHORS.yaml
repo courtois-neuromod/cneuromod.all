@@ -23,7 +23,7 @@ authors:
   orcid: 0000-0002-9111-0699
   gitid: lunebellec
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   verified: false
 - id: jeremy-bernard
@@ -62,14 +62,14 @@ authors:
   gitid: bamal
   affiliations:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
-  - Department of Computer Science and Operations Research (DIRO), University of Montréal, Montréal, Canada
+  - Department of Computer Science and Operations Research (DIRO), Université de Montréal, Montréal, Canada
   verified: false
 - id: simona-brambati
   first_name: Simona M.
   last_name: Brambati
   orcid: 0000-0002-9227-1443
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   verified: true
 - id: julieaboyle1
@@ -118,7 +118,7 @@ authors:
   orcid: 0000-0003-1358-196X
   gitid: emdupre
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   verified: true
 - id: nicofarr
@@ -160,7 +160,7 @@ authors:
   orcid: 0000-0002-8970-1983
   gitid: hyruuk
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   verified: true
 - id: martinhebart
@@ -193,7 +193,7 @@ authors:
   last_name: Jerbi
   orcid: 0000-0002-3790-9651
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Mila – Quebec AI Institute, Montréal, Canada
   verified: true
 - id: RainyFields
@@ -211,7 +211,7 @@ authors:
   orcid: 0000-0002-6897-2119
   gitid: sangfrois
   affiliations:
-  - Department of Psychology, University of Montréal, Montréal, Canada
+  - Department of Psychology, Université de Montréal, Montréal, Canada
   - Department of Anthropology and Sociology, Concordia University, Montréal, Canada
   - Milieux Institute for Arts, Culture and Technology, Concordia University, Montréal, Canada
   verified: true
@@ -222,7 +222,7 @@ authors:
   gitid: FrancoisPgm
   affiliations:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
-  - Department of Computer Science and Operations Research (DIRO), University of Montréal, Montréal, Canada
+  - Department of Computer Science and Operations Research (DIRO), Université de Montréal, Montréal, Canada
   verified: true
 - id: me-pic
   first_name: Marie-Ève
@@ -273,7 +273,7 @@ authors:
   orcid: 0000-0002-2469-3142
   gitid: pravishsainath
   affiliations:
-  - Department of Computer Science and Operations Research (DIRO), University of Montréal, Montréal, Canada
+  - Department of Computer Science and Operations Research (DIRO), Université de Montréal, Montréal, Canada
   - Mila – Quebec AI Institute, Montréal, Canada
   verified: true
 - id: seelikat
@@ -330,5 +330,5 @@ authors:
   orcid: 0000-0003-3736-5057
   affiliations:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
-  - School of Speech-Language Pathology and Audiology, University of Montréal, Montréal, Canada
+  - School of Speech-Language Pathology and Audiology, Université de Montréal, Montréal, Canada
   verified: true
