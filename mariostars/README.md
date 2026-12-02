@@ -4,7 +4,7 @@
 The `mariostars` dataset contains in-scanner gameplay of the *Super Mario Bros.* remake included in *Super Mario All-Stars* (Nintendo, 1993) for five CNeuroMod participants (`sub-01`, `sub-02`, `sub-03`, `sub-05`, `sub-06`). Participants played the same 22 levels as in the {doc}`mario </datasets/mario>` dataset, which they had completed beforehand. The level layouts are essentially unchanged while the graphics and sound are entirely redone, so the dataset tests how brain and behavioural models generalize across visual and auditory renderings of the same game.
 
 :::{important}
-Part of `mariostars` is held out as the test set of the [Algonauts Project 2027 Challenge](https://algonautsproject.com/): fMRI responses for a subset of levels/runs are withheld, while the corresponding game logs and replays are part of the dataset. The withheld fMRI data will be released once the challenge ends.
+`mariostars` is not yet publicly released. A subset of its fMRI data will be released for the [Algonauts Project 2027 Challenge](https://algonautsproject.com/), and another subset serves as the challenge's validation set.
 :::
 
 ## Game environment
