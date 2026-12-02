@@ -6,7 +6,7 @@ The `mario3` dataset contains in-scanner gameplay of *Super Mario Bros. 3* (Nint
 Compared with `mario`, the game keeps the same character and core controls but adds new mechanics — suits with new abilities (Raccoon flight, Tanooki, Frog and Hammer suits, Kuribo's Shoe), P-Switches, auto-scrolling levels — as well as longer, more varied levels and boss fights. The dataset therefore tests how brain and behavioural models generalize to new game mechanics and more complex levels.
 
 :::{important}
-Part of `mario3` is held out as the test set of the [Algonauts Project 2027 Challenge](https://algonautsproject.com/): fMRI responses for a subset of levels/runs are withheld, while the corresponding game logs and replays are part of the dataset. The withheld fMRI data will be released once the challenge ends.
+`mario3` is not yet publicly released. A subset of its fMRI data will be released for the [Algonauts Project 2027 Challenge](https://algonautsproject.com/), and another subset serves as the challenge's validation set.
 :::
 
 ## Game environment
