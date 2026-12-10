@@ -16,12 +16,31 @@ How to Cite
 
 .. admonition:: Key reference
 
-   Boyle, J.A., Pinsard, B., et al. (2025). *CNeuroMod Data Collection Complete:
-   200h of individual fMRI Across Diverse Naturalistic and Controlled Tasks to build
-   NeuroAI models.* Abstract presented at the Conference on Cognitive Computational
-   Neuroscience (CCN 2025).
+   Boyle, J.A., Pinsard, B., St-Laurent, M., et al. (2026). *The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour.*
+   bioRxiv. `doi:10.64898/2026.12.02.770826 <https://doi.org/10.64898/2026.12.02.770826>`_
 
-   `Download CCN 2025 abstract <https://2025.ccneuro.org/abstract_pdf/Boyle_2025_CNeuroMod_Data_Collection_Complete_200h_individual.pdf>`_
+   Please cite this dataset paper in all publications using CNeuroMod data.
+   `Version 1 <https://www.biorxiv.org/content/10.64898/2026.12.02.770826v1>`_ (posted 2 December 2026) describes data release
+   `2026.12 <https://github.com/courtois-neuromod/cneuromod.all/releases/tag/2026.12>`_;
+   an online version, updated with each data release, is built from
+   `courtois-neuromod/cneuromod.paper <https://github.com/courtois-neuromod/cneuromod.paper>`_.
+
+   .. code-block:: bibtex
+
+      @article{boyle2026cneuromod,
+        title   = {The {CNeuroMod} Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour},
+        author  = {Boyle, Julie A. and Pinsard, Basile and St-Laurent, Marie and others},
+        journal = {bioRxiv},
+        year    = {2026},
+        doi     = {10.64898/2026.12.02.770826},
+        url     = {https://www.biorxiv.org/content/10.64898/2026.12.02.770826v1}
+      }
+
+   An earlier summary was presented as an abstract at the Conference on Cognitive
+   Computational Neuroscience: Boyle, J.A., Pinsard, B., et al. (2025). *CNeuroMod Data
+   Collection Complete: 200h of individual fMRI Across Diverse Naturalistic and Controlled
+   Tasks to build NeuroAI models.* CCN 2025
+   (`abstract <https://2025.ccneuro.org/abstract_pdf/Boyle_2025_CNeuroMod_Data_Collection_Complete_200h_individual.pdf>`_).
 
 .. note::
 
