@@ -332,3 +332,18 @@ authors:
   - Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal, Canada
   - School of Speech-Language Pathology and Audiology, Université de Montréal, Montréal, Canada
   verified: true
+- id: domenic-bersch
+  first_name: Domenic
+  last_name: Bersch
+  orcid: 0009-0009-6235-7738
+  affiliations:
+  - Goethe University Frankfurt, Frankfurt am Main, Germany
+  verified: false
+- id: peer-herholz
+  first_name: Peer
+  last_name: Herholz
+  orcid: 0000-0002-9840-6257
+  gitid: PeerHerholz
+  affiliations:
+  - Justus Liebig University Giessen, Giessen, Germany
+  verified: false

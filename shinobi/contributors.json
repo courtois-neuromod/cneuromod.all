@@ -48,6 +48,10 @@
     {
       "gitid": "me-pic",
       "roles": ["Investigation", "Data curation"]
+    },
+    {
+      "id": "domenic-bersch",
+      "roles": ["Data curation", "Formal analysis", "Writing – original draft"]
     }
   ]
 }
