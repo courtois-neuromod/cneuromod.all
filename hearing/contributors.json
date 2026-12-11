@@ -16,6 +16,10 @@
     {
       "gitid": "lunebellec",
       "roles": ["Funding acquisition", "Methodology", "Supervision", "Writing – review & editing"]
+    },
+    {
+      "gitid": "PeerHerholz",
+      "roles": ["Conceptualization"]
     }
   ],
   "funding": [

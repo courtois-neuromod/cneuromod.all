@@ -20,6 +20,10 @@
     {
       "gitid": "bpinsard",
       "roles": ["Software", "Data curation"]
+    },
+    {
+      "gitid": "PeerHerholz",
+      "roles": ["Conceptualization"]
     }
   ]
 }

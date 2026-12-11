@@ -44,6 +44,10 @@
     {
       "gitid": "lunebellec",
       "roles": ["Methodology"]
+    },
+    {
+      "id": "domenic-bersch",
+      "roles": ["Data curation", "Formal analysis", "Writing – original draft"]
     }
   ]
 }
