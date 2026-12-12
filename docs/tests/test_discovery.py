@@ -48,6 +48,24 @@ class TestDiscoverDatasetComponents:
         assert stem == 'Fmriprep'
         assert kind == 'page'
 
+    def test_dash_dir_is_a_page_asset(self, tmp_path):
+        dataset = tmp_path / 'mydataset'
+        dataset.mkdir()
+        (dataset / 'dash').mkdir()
+        global_page = tmp_path / 'DASH.md'
+        global_page.write_text('# Dashboards')
+
+        result = _discover_dataset_components(dataset, [('DASH', global_page)])
+        assert result == [('DASH', global_page, 'page')]
+
+    def test_no_dash_dir_means_no_dash_asset(self, tmp_path):
+        dataset = tmp_path / 'mydataset'
+        dataset.mkdir()
+        global_page = tmp_path / 'DASH.md'
+        global_page.write_text('# Dashboards')
+
+        assert _discover_dataset_components(dataset, [('DASH', global_page)]) == []
+
     def test_section_kind_for_local_uppercase_md(self, tmp_path):
         dataset = tmp_path / 'mydataset'
         dataset.mkdir()

@@ -13,6 +13,9 @@ from _ext.renderers import (
     _render_maturity_cell,
     _render_dataset_gallery,
     _render_citation,
+    _render_components_row,
+    _render_components_table,
+    _render_dataset_table,
     _render_contributors,
     _render_key_facts,
     _render_unreleased_warning,
@@ -314,3 +317,68 @@ class TestTitleHandler:
             assert len(title2.children) == 1
         finally:
             discovery._dataset_info.pop('x', None)
+
+
+class TestDashAsset:
+    """The `dash` asset links to the live dashboard, derived from the dataset name."""
+
+    def _page(self, tmp_path, stem, title):
+        path = tmp_path / f'{stem.upper()}.md'
+        path.write_text(f'# {title}\n\nBody.')
+        return path
+
+    def test_row_has_live_link_for_dash(self, tmp_path):
+        comps = [('DASH', self._page(tmp_path, 'dash', 'Dashboards'), 'page')]
+        row = _render_components_row(comps, 'friends')
+        assert '[Dashboards](../contents/dash)' in row
+        assert '([open](https://dash.cneuromod.ca/friends/))' in row
+
+    def test_row_has_no_live_link_for_other_assets(self, tmp_path):
+        comps = [('FMRIPREP', self._page(tmp_path, 'fmriprep', 'fMRIPrep'), 'page')]
+        row = _render_components_row(comps, 'friends')
+        assert '[fMRIPrep](../contents/fmriprep)' in row
+        assert 'dash.cneuromod.ca' not in row
+        assert '[open]' not in row
+
+    def test_row_without_dataset_name_has_no_live_link(self, tmp_path):
+        comps = [('DASH', self._page(tmp_path, 'dash', 'Dashboards'), 'page')]
+        assert 'dash.cneuromod.ca' not in _render_components_row(comps)
+
+    def test_table_links_dash_to_live_site_and_others_to_github(self, tmp_path):
+        dash = self._page(tmp_path, 'dash', 'Dashboards')
+        fmriprep = self._page(tmp_path, 'fmriprep', 'fMRIPrep')
+        bids = self._page(tmp_path, 'bids', 'BIDS')
+        global_comps = [('BIDS', bids), ('DASH', dash), ('FMRIPREP', fmriprep)]
+        dataset_comps = {
+            'friends': [('BIDS', bids, 'page'), ('DASH', dash, 'page'), ('FMRIPREP', fmriprep, 'page')],
+            'hcptrt': [('BIDS', bids, 'page'), ('FMRIPREP', fmriprep, 'page')],
+        }
+        rows = {r['Asset']: r['Datasets'] for r in _render_components_table(global_comps, dataset_comps)}
+        dash_cell = next(v for k, v in rows.items() if 'Dashboards' in k)
+        assert '<https://dash.cneuromod.ca/friends/>' in dash_cell
+        assert 'hcptrt' not in dash_cell
+        fmriprep_cell = next(v for k, v in rows.items() if 'fMRIPrep' in k)
+        assert '<https://github.com/courtois-neuromod/friends.fmriprep>' in fmriprep_cell
+        bids_cell = next(v for k, v in rows.items() if 'BIDS' in k)
+        assert '<https://github.com/courtois-neuromod/hcptrt>' in bids_cell
+
+    def test_assets_table_links_dash_to_live_site(self, tmp_path):
+        from types import SimpleNamespace
+        dash = self._page(tmp_path, 'dash', 'Dashboards')
+        fmriprep = self._page(tmp_path, 'fmriprep', 'fMRIPrep')
+        info = tmp_path / 'dataset_info.yaml'
+        info.write_text('{}')
+        discovery = SimpleNamespace(
+            _dataset_info={'friends': info, 'hcptrt': info, 'floc': info},
+            _dataset_components={
+                'friends': [('DASH', dash, 'page'), ('FMRIPREP', fmriprep, 'page')],
+                'floc': [('DASH', dash, 'page'), ('FMRIPREP', fmriprep, 'page')],
+                'hcptrt': [('FMRIPREP', fmriprep, 'page')],
+            },
+        )
+        rows = {r['dataset']: r for r in _render_dataset_table(discovery)}
+        friends = next(v for k, v in rows.items() if 'friends' in k)
+        hcptrt = next(v for k, v in rows.items() if 'hcptrt' in k)
+        assert '<https://dash.cneuromod.ca/friends/>' in friends['DASH']
+        assert '<https://github.com/courtois-neuromod/friends.fmriprep>' in friends['FMRIPREP']
+        assert hcptrt['DASH'] == ''

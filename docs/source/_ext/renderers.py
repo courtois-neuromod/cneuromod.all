@@ -3,7 +3,7 @@ import re
 import yaml
 from pathlib import Path
 
-from .constants import _COMPONENT_ICON, _CREDIT_ROLES, _DATASET_EMOJI, _MATURITY, _STATS_EMOJI, _STATS_LABEL, _STATS_UNIT, _STATUS_ICON
+from .constants import _COMPONENT_ICON, _CREDIT_ROLES, _DASH_BASE_URL, _DATASET_EMOJI, _MATURITY, _STATS_EMOJI, _STATS_LABEL, _STATS_UNIT, _STATUS_ICON
 from .validator import collect_contributions, contributor_key
 
 
@@ -322,8 +322,19 @@ def _shift_headings(text, shift):
     return re.sub(r'^(#{1,6})(?= )', lambda m: '#' * (len(m.group(1)) + shift), text, flags=re.MULTILINE)
 
 
-def _render_components_row(components):
-    """Single table row listing all components with appropriate links."""
+def _asset_url(dataset_name, stem):
+    """Where a dataset's asset lives: the live dashboard for `dash`, else its GitHub repo."""
+    if stem.lower() == 'dash':
+        return f'{_DASH_BASE_URL}/{dataset_name}/'
+    repo_suffix = '' if stem.lower() == 'bids' else f'.{stem.lower()}'
+    return f'https://github.com/courtois-neuromod/{dataset_name}{repo_suffix}'
+
+
+def _render_components_row(components, dataset_name=None):
+    """Single table row listing all components with appropriate links.
+
+    The `dash` asset also gets a direct link to the dataset's live dashboard.
+    """
     parts = []
     for stem, path, kind in components:
         content = path.read_text(encoding='utf-8')
@@ -332,7 +343,10 @@ def _render_components_row(components):
         icon = _COMPONENT_ICON.get(stem.lower(), '')
         prefix = f'{icon} ' if icon else ''
         if kind == 'page':
-            parts.append(f'{prefix}[{display}](../contents/{stem.lower()})')
+            part = f'{prefix}[{display}](../contents/{stem.lower()})'
+            if stem.lower() == 'dash' and dataset_name:
+                part += f' ([open]({_asset_url(dataset_name, stem)}))'
+            parts.append(part)
         else:
             anchor = re.sub(r'[^a-z0-9]+', '-', display.lower()).strip('-')
             parts.append(f'{prefix}[{display}](#{anchor})')
@@ -354,10 +368,9 @@ def _render_components_table(global_components, dataset_components, local_compon
         ]
         if not datasets:
             continue
-        repo_suffix = '' if stem.lower() == 'bids' else f'.{stem.lower()}'
         cell = ' · '.join(
-            f'`{_DATASET_EMOJI[name]} {name} <https://github.com/courtois-neuromod/{name}{repo_suffix}>`__' if name in _DATASET_EMOJI
-            else f'`{name} <https://github.com/courtois-neuromod/{name}{repo_suffix}>`__'
+            f'`{_DATASET_EMOJI[name]} {name} <{_asset_url(name, stem)}>`__' if name in _DATASET_EMOJI
+            else f'`{name} <{_asset_url(name, stem)}>`__'
             for name in datasets
         )
         rows.append({'Asset': asset_link, 'Datasets': cell})
@@ -395,6 +408,13 @@ def _render_component_sections(components):
     return '\n'.join(lines)
 
 
+def _table_asset_url(dataset_name, stem):
+    """Assets-table link: the live dashboard for `dash`, else the asset's GitHub repo."""
+    if stem.lower() == 'dash':
+        return f'{_DASH_BASE_URL}/{dataset_name}/'
+    return f"https://github.com/courtois-neuromod/{dataset_name}.{stem.lower().replace('bids', 'git')}"
+
+
 def _render_dataset_table(discovery):
     df = []
     for name, info_path in discovery._dataset_info.items():
@@ -403,7 +423,7 @@ def _render_dataset_table(discovery):
             data = yaml.safe_load(f)
             df.append({
                 "dataset": f"`{_DATASET_EMOJI[name]} {name} <../datasets/{name}.html>`__",
-            } | {cpnt[0]: f"`{_COMPONENT_ICON.get(cpnt[0].lower(), _DATASET_EMOJI.get(name, '📦'))} <https://github.com/courtois-neuromod/{name}.{cpnt[0].lower().replace('bids','git')}>`__" for cpnt in components})
+            } | {cpnt[0]: f"`{_COMPONENT_ICON.get(cpnt[0].lower(), _DATASET_EMOJI.get(name, '📦'))} <{_table_asset_url(name, cpnt[0])}>`__" for cpnt in components})
 
     all_cols = [k for k in dict.fromkeys(k for row in df for k in row) if k != 'dataset']
     single_cols = [col for col in all_cols if sum(1 for row in df if row.get(col)) == 1]
