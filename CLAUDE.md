@@ -155,3 +155,24 @@ dashboard.
 | `things/behaviour` | Behaviour | `courtois-neuromod/things.behaviour` |
 | `things/glm` | GLM | `courtois-neuromod/things-glm` |
 | `things/glmsingle` | GLMsingle | `courtois-neuromod/things.glmsingle` |
+| `floc/dash` | Dashboard | `courtois-neuromod/floc.dash` |
+| `friends/dash` | Dashboard | `courtois-neuromod/friends.dash` |
+| `mario/dash` | Dashboard | `courtois-neuromod/mario.dash` |
+| `mario3/dash` | Dashboard | `courtois-neuromod/mario3.dash` |
+| `mariostars/dash` | Dashboard | `courtois-neuromod/mariostars.dash` |
+| `movie10/dash` | Dashboard | `courtois-neuromod/movie10.dash` |
+| `ood/dash` | Dashboard | `courtois-neuromod/ood.dash` |
+| `retinotopy/dash` | Dashboard | `courtois-neuromod/retinotopy.dash` |
+| `shinobi/dash` | Dashboard | `courtois-neuromod/shinobi.dash` |
+| `things/dash` | Dashboard | `courtois-neuromod/things.dash` |
+
+### `dash` asset (dashboards)
+
+`<dataset>/dash` is a plain-git submodule (no annex, not a DataLad dataset) of the repo that
+builds that dataset's interactive dashboard, documented in the root `DASH.md`. A dashboard can
+be built locally (for the players, on the full dataset at reduced quality); its public demo is
+served online. The demo URL is
+**derived**, never hand-set: `https://dash.cneuromod.ca/<dataset>/` (`_DASH_BASE_URL` in
+`docs/source/_ext/constants.py`). Registering the submodule is all it takes for the dataset's
+**Assets** row and the global Assets table to link the dashboard; do not add dashboard URLs to
+`dataset_info.yaml`.

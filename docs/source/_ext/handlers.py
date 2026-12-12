@@ -98,7 +98,7 @@ def _inject_dataset_metadata(app, docname, source):
     if name in discovery._dataset_info:
         key_facts = _render_key_facts(discovery._dataset_info[name], name)
 
-    comp_row = _render_components_row(components) if components else ''
+    comp_row = _render_components_row(components, name) if components else ''
     if comp_row:
         if key_facts:
             key_facts = key_facts.rstrip('\n') + '\n' + comp_row + '\n'

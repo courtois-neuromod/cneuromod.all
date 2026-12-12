@@ -11,37 +11,37 @@ stats:
   subjects_n: 5
   neuroimaging:
     fmri:
-      total_h: 92.2
+      total_h: 92.0
       per_subject_h: 18.4
   tasks:
     game:
       source: $FMRI
-      total_h: 92.2
+      total_h: 92.0
       per_subject_h: 18.4
     video:
       source: $FMRI
-      total_unique: 92.2
+      total_unique: 92.0
       per_subject_unique: 18.4
-      total_with_repetition: 92.2
+      total_with_repetition: 92.0
       per_subject_with_repetition: 18.4
     audio:
       source: $FMRI
-      total_unique: 92.2
+      total_unique: 92.0
       per_subject_unique: 18.4
-      total_with_repetition: 92.2
+      total_with_repetition: 92.0
       per_subject_with_repetition: 18.4
   physiology:
     ecg:
-      total_h: 45.4
-      per_subject_h: 9.1
+      total_h: 45.2
+      per_subject_h: 9.0
     respiration:
-      total_h: 91.2
+      total_h: 91.1
       per_subject_h: 18.2
     plethysmograph:
-      total_h: 68.0
+      total_h: 67.8
       per_subject_h: 13.6
     eda:
-      total_h: 87.2
+      total_h: 87.1
       per_subject_h: 17.4
 
 subjects:

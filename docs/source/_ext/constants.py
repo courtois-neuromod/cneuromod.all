@@ -115,7 +115,11 @@ _COMPONENT_ICON = {
     'glmsingle':   '📉',
     'training':    '🕹️',
     'scenes':      '🗺️',
+    'dash':        '🎛️',
 }
+
+# Live dashboards: a dataset with a `dash` asset is served at <_DASH_BASE_URL>/<dataset>/
+_DASH_BASE_URL = 'https://dash.cneuromod.ca'
 
 _DATASET_EMOJI = {
     'anat':           '💀',

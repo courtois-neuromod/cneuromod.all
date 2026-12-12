@@ -565,3 +565,33 @@
 	url = git@github.com:courtois-neuromod/triplets.timeseries.git
 	datalad-id = 9100f32b-934e-4bc2-8c1d-a695bc5c6ba5
 	datalad-url = git@github.com:courtois-neuromod/triplets.timeseries.git
+[submodule "friends/dash"]
+	path = friends/dash
+	url = https://github.com/courtois-neuromod/friends.dash.git
+[submodule "movie10/dash"]
+	path = movie10/dash
+	url = https://github.com/courtois-neuromod/movie10.dash.git
+[submodule "ood/dash"]
+	path = ood/dash
+	url = https://github.com/courtois-neuromod/ood.dash.git
+[submodule "shinobi/dash"]
+	path = shinobi/dash
+	url = https://github.com/courtois-neuromod/shinobi.dash.git
+[submodule "mario/dash"]
+	path = mario/dash
+	url = https://github.com/courtois-neuromod/mario.dash.git
+[submodule "mariostars/dash"]
+	path = mariostars/dash
+	url = https://github.com/courtois-neuromod/mariostars.dash.git
+[submodule "mario3/dash"]
+	path = mario3/dash
+	url = https://github.com/courtois-neuromod/mario3.dash.git
+[submodule "floc/dash"]
+	path = floc/dash
+	url = https://github.com/courtois-neuromod/floc.dash.git
+[submodule "retinotopy/dash"]
+	path = retinotopy/dash
+	url = https://github.com/courtois-neuromod/retinotopy.dash.git
+[submodule "things/dash"]
+	path = things/dash
+	url = https://github.com/courtois-neuromod/things.dash.git
