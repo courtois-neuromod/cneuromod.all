@@ -169,7 +169,9 @@ dashboard.
 ### `dash` asset (dashboards)
 
 `<dataset>/dash` is a plain-git submodule (no annex, not a DataLad dataset) of the repo that
-builds that dataset's interactive dashboard, documented in the root `DASH.md`. The live URL is
+builds that dataset's interactive dashboard, documented in the root `DASH.md`. A dashboard can
+be built locally (for the players, on the full dataset at reduced quality); its public demo is
+served online. The demo URL is
 **derived**, never hand-set: `https://dash.cneuromod.ca/<dataset>/` (`_DASH_BASE_URL` in
 `docs/source/_ext/constants.py`). Registering the submodule is all it takes for the dataset's
 **Assets** row and the global Assets table to link the dashboard; do not add dashboard URLs to

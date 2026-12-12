@@ -331,14 +331,14 @@ class TestDashAsset:
         comps = [('DASH', self._page(tmp_path, 'dash', 'Dashboards'), 'page')]
         row = _render_components_row(comps, 'friends')
         assert '[Dashboards](../contents/dash)' in row
-        assert '([open](https://dash.cneuromod.ca/friends/))' in row
+        assert '([demo](https://dash.cneuromod.ca/friends/))' in row
 
     def test_row_has_no_live_link_for_other_assets(self, tmp_path):
         comps = [('FMRIPREP', self._page(tmp_path, 'fmriprep', 'fMRIPrep'), 'page')]
         row = _render_components_row(comps, 'friends')
         assert '[fMRIPrep](../contents/fmriprep)' in row
         assert 'dash.cneuromod.ca' not in row
-        assert '[open]' not in row
+        assert '[demo]' not in row
 
     def test_row_without_dataset_name_has_no_live_link(self, tmp_path):
         comps = [('DASH', self._page(tmp_path, 'dash', 'Dashboards'), 'page')]

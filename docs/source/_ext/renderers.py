@@ -333,7 +333,7 @@ def _asset_url(dataset_name, stem):
 def _render_components_row(components, dataset_name=None):
     """Single table row listing all components with appropriate links.
 
-    The `dash` asset also gets a direct link to the dataset's live dashboard.
+    The `dash` asset also gets a direct link to the dataset's public demo.
     """
     parts = []
     for stem, path, kind in components:
@@ -345,7 +345,7 @@ def _render_components_row(components, dataset_name=None):
         if kind == 'page':
             part = f'{prefix}[{display}](../contents/{stem.lower()})'
             if stem.lower() == 'dash' and dataset_name:
-                part += f' ([open]({_asset_url(dataset_name, stem)}))'
+                part += f' ([demo]({_asset_url(dataset_name, stem)}))'
             parts.append(part)
         else:
             anchor = re.sub(r'[^a-z0-9]+', '-', display.lower()).strip('-')
