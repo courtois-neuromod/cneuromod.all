@@ -1,0 +1,10 @@
+{
+  "upload_type": "dataset",
+  "title": "cneuromod.all",
+  "description": "CNeuroMod, a densely-sampled fMRI dataset of human cognition",
+  "access_right": "open",
+  "license": "CC0-1.0",
+  "keywords": ["CNeuroMod", "NeuroMod", "Courtois-NeuroMod", "Datalad", "MRI"],
+  "first_authors": ["julieaboyle1", "bpinsard", "MarieStLaurent"],
+  "last_authors": ["lunebellec"]
+}
