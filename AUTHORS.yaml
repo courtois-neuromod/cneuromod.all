@@ -97,7 +97,7 @@ authors:
   gitid: oliver-contier
   affiliations:
   - Max Planck Institute for Human Cognitive and Brain Sciences, Leipzig, Germany
-  verified: false
+  verified: true
 - id: cyrand
   first_name: André
   last_name: Cyr
