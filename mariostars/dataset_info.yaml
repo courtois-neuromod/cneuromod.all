@@ -4,7 +4,9 @@ description: >-
   levels.
 
 maturity:
-  level: alpha
+  level: stable
+  validation: [Bersch2026-al]
+  note: "Encoding baseline of the Algonauts 2027 challenge, as its held-out in-distribution test set"
 
 stats:
   subjects_n: 5
@@ -47,7 +49,7 @@ subjects:
 tasks:
 - emoji: "🎮"
   label: "Super Mario All-Stars (Super Mario Bros. remake) — in-scanner gameplay"
-  note: "Same 22 levels as mario, played after it; practice-style pseudo-random level order only (no discovery phase); 1232 repetitions across 5 participants; not yet publicly released: a subset of the fMRI data will be released for the Algonauts 2027 challenge, and another subset serves as its validation set"
+  note: "Same 22 levels as mario, played after it; practice-style pseudo-random level order only (no discovery phase); 1232 repetitions across 5 participants; gameplay data released for the Algonauts 2027 challenge; the fMRI data of all recorded levels are withheld as its in-distribution test set"
 
 modalities:
 - emoji: "🕹️"
